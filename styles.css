@@ -112,7 +112,6 @@
     .garland i:nth-child(15) { margin-top: 15px; }
     .garland i:nth-child(16) { margin-top: 10px; }
     .garland i:nth-child(17) { margin-top: 5px; }
-
     .snow { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
     .snow i {
       position: absolute;

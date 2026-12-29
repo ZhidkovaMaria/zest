@@ -1,0 +1,2381 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0D0A12">
+  <meta name="description" content="Пиксельная ночь Zest — барный мастер-класс 29 декабря. Открой окна воспоминаний и встреть Красную Огненную Козу 2027 года.">
+  <title>ZEST 29.12 — Пиксельная ночь</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --night: #0D0A12;
+      --wall: #1F1219;
+      --amber: #FFB347;
+      --coral: #FF6B5A;
+      --cream: #FFF2E0;
+      --goat: #D96B3B;
+      --gold: #F5C451;
+      --black: #08060A;
+      --plum: #15101D;
+      --wine: #351923;
+      --rust: #6E3E2B;
+      --terra-dark: #A54E35;
+      --pixel-font: "Press Start 2P", monospace;
+      --body-font: "Pixelify Sans", monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      background: var(--night);
+      color-scheme: dark;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-width: 320px;
+      background: var(--night);
+      color: var(--cream);
+      font-family: var(--body-font);
+      overflow-x: hidden;
+    }
+
+    body.at-start {
+      overflow: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      pointer-events: none;
+      opacity: .045;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8'%3E%3Cpath d='M0 0H8M0 0V8' fill='none' stroke='%23FFF2E0' stroke-width='.5'/%3E%3C/svg%3E");
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 81;
+      pointer-events: none;
+      opacity: .045;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.8'/%3E%3C/svg%3E");
+    }
+
+    button,
+    a {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    button:focus-visible,
+    a:focus-visible {
+      outline: 3px solid var(--cream);
+      outline-offset: 5px;
+    }
+
+    ::selection {
+      color: var(--night);
+      background: var(--coral);
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    svg {
+      display: block;
+    }
+
+    .pixel-art,
+    .goat-svg,
+    .window-icon,
+    .mini-scene svg {
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .digit-five {
+      display: inline-block;
+      width: .55em;
+      height: .77em;
+      overflow: hidden;
+      background: currentColor;
+      clip-path: polygon(0 0, 100% 0, 100% 14.2857%, 20% 14.2857%, 20% 42.857%, 100% 42.857%, 100% 100%, 0 100%, 0 85.714%, 80% 85.714%, 80% 57.143%, 0 57.143%);
+      text-indent: -9999px;
+      vertical-align: -.06em;
+    }
+
+    .sound-toggle {
+      position: fixed;
+      z-index: 100;
+      top: 18px;
+      right: 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 42px;
+      padding: 9px 12px;
+      border: 2px solid var(--rust);
+      border-radius: 0;
+      color: var(--cream);
+      background: var(--night);
+      box-shadow: 4px 4px 0 var(--black);
+      font-family: var(--pixel-font);
+      font-size: 8px;
+      letter-spacing: -.04em;
+    }
+
+    .sound-toggle:hover,
+    .sound-toggle[aria-pressed="true"] {
+      color: var(--amber);
+      border-color: var(--amber);
+    }
+
+    .sound-toggle:active {
+      transform: translate(2px, 2px);
+      box-shadow: 2px 2px 0 var(--black);
+    }
+
+    .sound-icon {
+      width: 18px;
+      height: 18px;
+      color: currentColor;
+    }
+
+    .sound-waves {
+      opacity: 0;
+    }
+
+    .sound-toggle[aria-pressed="true"] .sound-waves {
+      opacity: 1;
+    }
+
+    .sound-toggle[aria-pressed="true"] .sound-cross {
+      opacity: 0;
+    }
+
+    .start-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      min-height: 100svh;
+      overflow: auto;
+      background: var(--night);
+      opacity: 1;
+      transition: opacity 360ms steps(4, end);
+    }
+
+    .start-screen.is-leaving {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .start-stars,
+    .snow,
+    .fireworks {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .star {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: var(--cream);
+      opacity: .35;
+      animation: starBlink 4s steps(2, end) infinite;
+    }
+
+    .snowflake {
+      position: absolute;
+      top: -12px;
+      left: var(--left);
+      width: 6px;
+      height: 6px;
+      background: var(--cream);
+      opacity: var(--opacity);
+      animation: snowfall var(--duration) linear infinite;
+      animation-delay: var(--delay);
+      will-change: transform;
+    }
+
+    .start-inner {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: min(900px, 100%);
+      min-height: 100svh;
+      margin: 0 auto;
+      padding: 88px 24px 250px;
+      text-align: center;
+    }
+
+    .start-kicker,
+    .eyebrow {
+      margin: 0 0 18px;
+      color: var(--coral);
+      font-family: var(--pixel-font);
+      font-size: 9px;
+      line-height: 1.8;
+      letter-spacing: -.04em;
+      text-transform: uppercase;
+    }
+
+    .zest-sign {
+      position: relative;
+      padding: 22px 34px 18px;
+      border: 4px solid var(--gold);
+      background: var(--wall);
+      box-shadow: 8px 8px 0 var(--black), inset 0 0 0 4px var(--black);
+    }
+
+    .zest-sign::before,
+    .zest-sign::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      width: 12px;
+      height: 12px;
+      margin-top: -6px;
+      background: var(--coral);
+      box-shadow: 0 0 0 4px var(--black);
+    }
+
+    .zest-sign::before {
+      left: -28px;
+    }
+
+    .zest-sign::after {
+      right: -28px;
+    }
+
+    .zest-logo {
+      display: flex;
+      margin: 0;
+      color: var(--amber);
+      font-family: var(--pixel-font);
+      font-size: clamp(48px, 10vw, 100px);
+      line-height: 1;
+      letter-spacing: -.09em;
+      text-shadow: 5px 5px 0 var(--rust);
+    }
+
+    .zest-logo span {
+      display: inline-block;
+      transition: transform 100ms steps(2, end);
+    }
+
+    .zest-logo span:hover {
+      transform: translate(2px, -4px);
+    }
+
+    .zest-date {
+      margin: 14px 0 0;
+      color: var(--cream);
+      font-family: var(--pixel-font);
+      font-size: 13px;
+      letter-spacing: .16em;
+    }
+
+    .start-title {
+      max-width: 800px;
+      margin: 44px 0 16px;
+      color: var(--amber);
+      font-family: var(--pixel-font);
+      font-size: clamp(22px, 4.2vw, 44px);
+      line-height: 1.45;
+      letter-spacing: -.055em;
+      text-shadow: 4px 4px 0 var(--black);
+    }
+
+    .start-copy {
+      max-width: 570px;
+      margin: 0;
+      color: var(--cream);
+      font-size: clamp(19px, 2.2vw, 25px);
+      line-height: 1.35;
+    }
+
+    .start-symbol {
+      margin-top: 24px;
+      padding: 9px 12px;
+      border-left: 4px solid var(--coral);
+      border-right: 4px solid var(--coral);
+      color: var(--gold);
+      font-family: var(--pixel-font);
+      font-size: 8px;
+      line-height: 1.9;
+      letter-spacing: -.035em;
+    }
+
+    .start-guide {
+      position: absolute;
+      z-index: 5;
+      left: clamp(20px, 10vw, 140px);
+      bottom: 26px;
+      display: flex;
+      align-items: flex-end;
+      gap: 16px;
+      padding: 0;
+      border: 0;
+      color: var(--cream);
+      background: transparent;
+      text-align: left;
+    }
+
+    .start-guide .goat-bob {
+      width: clamp(104px, 14vw, 146px);
+    }
+
+    .start-hint {
+      max-width: 180px;
+      margin-bottom: 24px;
+      padding: 10px;
+      border: 2px solid var(--rust);
+      background: var(--wall);
+      box-shadow: 4px 4px 0 var(--black);
+      font-family: var(--pixel-font);
+      font-size: 8px;
+      line-height: 1.8;
+      letter-spacing: -.04em;
+      animation: hintBlink 2s steps(2, end) infinite;
+    }
+
+    .start-hint::before {
+      content: "";
+      position: absolute;
+      left: 120px;
+      bottom: 47px;
+      width: 8px;
+      height: 8px;
+      background: var(--amber);
+    }
+
+    .skyline {
+      position: absolute;
+      z-index: 1;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+      height: 29vh;
+      padding: 0 8px;
+      opacity: .75;
+      pointer-events: none;
+    }
+
+    .building {
+      position: relative;
+      flex: 1;
+      min-width: 34px;
+      height: var(--height);
+      border-top: 4px solid var(--black);
+      border-left: 4px solid var(--black);
+      background: var(--plum);
+    }
+
+    .building::after {
+      content: "";
+      position: absolute;
+      inset: 12px 8px 8px;
+      opacity: .45;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='26'%3E%3Cpath d='M3 3h6v8H3z' fill='%23FFB347'/%3E%3C/svg%3E");
+    }
+
+    .garland {
+      position: absolute;
+      z-index: 4;
+      top: 18px;
+      right: 3%;
+      left: 3%;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-around;
+      height: 42px;
+      border-top: 4px solid var(--black);
+      pointer-events: none;
+    }
+
+    .bulb {
+      position: relative;
+      width: 8px;
+      height: 12px;
+      margin-top: var(--drop, 5px);
+      background: var(--bulb, var(--amber));
+      box-shadow: 0 0 0 3px var(--black), 4px 4px 0 var(--rust);
+      animation: bulbFlicker var(--speed, 2.4s) steps(2, end) infinite;
+      animation-delay: var(--delay, 0s);
+    }
+
+    .bulb::before {
+      content: "";
+      position: absolute;
+      top: -9px;
+      left: 1px;
+      width: 5px;
+      height: 6px;
+      background: var(--black);
+    }
+
+    .street-scene {
+      position: relative;
+      min-height: 100svh;
+      padding: 78px 28px 150px;
+      overflow: hidden;
+      background: var(--night);
+    }
+
+    .scene-header {
+      position: relative;
+      z-index: 7;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      width: min(1080px, 100%);
+      margin: 0 auto 24px;
+    }
+
+    .scene-heading {
+      margin: 0;
+      color: var(--cream);
+      font-family: var(--pixel-font);
+      font-size: clamp(13px, 2vw, 20px);
+      line-height: 1.6;
+      letter-spacing: -.045em;
+    }
+
+    .scene-heading span {
+      display: block;
+      margin-top: 6px;
+      color: var(--coral);
+      font-family: var(--body-font);
+      font-size: 18px;
+      letter-spacing: 0;
+    }
+
+    .progress-wrap {
+      flex: 0 0 auto;
+      text-align: right;
+    }
+
+    .progress {
+      margin: 0;
+      color: var(--amber);
+      font-family: var(--pixel-font);
+      font-size: 13px;
+      line-height: 1.5;
+      letter-spacing: -.04em;
+    }
+
+    .progress.is-pulsing {
+      animation: counterPulse 260ms steps(3, end);
+    }
+
+    .progress-hint {
+      margin: 7px 0 0;
+      color: var(--cream);
+      font-family: var(--pixel-font);
+      font-size: 7px;
+      line-height: 1.6;
+      letter-spacing: -.03em;
+    }
+
+    .bar-facade {
+      position: relative;
+      z-index: 2;
+      width: min(1080px, 100%);
+      margin: 0 auto;
+      padding: 102px 44px 38px;
+      border: 4px solid var(--black);
+      background: var(--wall);
+      box-shadow: 12px 12px 0 var(--black), inset 0 0 0 4px var(--wine);
+    }
+
+    .bar-facade::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: .17;
+      pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='52' height='28'%3E%3Cpath d='M0 0H52M0 28H52M26 0V14M0 14H52M0 14V28M52 14V28' fill='none' stroke='%23D96B3B' stroke-width='2'/%3E%3C/svg%3E");
+    }
+
+    .bar-sign {
+      position: absolute;
+      z-index: 3;
+      top: 31px;
+      left: 50%;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding: 8px 18px;
+      transform: translateX(-50%);
+      border: 3px solid var(--rust);
+      background: var(--night);
+      box-shadow: 5px 5px 0 var(--black);
+      white-space: nowrap;
+    }
+
+    .bar-sign strong {
+      color: var(--amber);
+      font-family: var(--pixel-font);
+      font-size: 20px;
+      letter-spacing: -.07em;
+    }
+
+    .bar-sign span {
+      color: var(--cream);
+      font-family: var(--pixel-font);
+      font-size: 9px;
+    }
+
+    .windows-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .memory-window {
+      position: relative;
+      min-width: 0;
+      aspect-ratio: 1.35;
+      padding: 0;
+      border: 4px solid var(--black);
+      border-radius: 0;
+      background: var(--black);
+      box-shadow: 5px 5px 0 var(--black);
+      transform-origin: center;
+      transition: transform 140ms steps(2, end);
+      will-change: transform;
+    }
+
+    .memory-window:hover {
+      z-index: 4;
+      transform: scale(1.05);
+    }
+
+    .memory-window:active {
+      transform: scale(.98);
+    }
+
+    .window-frame {
+      position: absolute;
+      inset: 4px;
+      overflow: hidden;
+      border: 3px solid var(--rust);
+      background: var(--plum);
+    }
+
+    .memory-window:hover .window-frame,
+    .memory-window.is-next .window-frame {
+      border-color: var(--amber);
+    }
+
+    .window-light {
+      position: absolute;
+      inset: 5px;
+      background: var(--night);
+      opacity: .8;
+    }
+
+    .window-light::before,
+    .window-light::after {
+      content: "";
+      position: absolute;
+      z-index: 3;
+      top: 0;
+      bottom: 0;
+      width: 17%;
+      background: var(--wall);
+    }
+
+    .window-light::before {
+      left: 0;
+    }
+
+    .window-light::after {
+      right: 0;
+    }
+
+    .window-mullion-x,
+    .window-mullion-y {
+      position: absolute;
+      z-index: 4;
+      background: var(--black);
+    }
+
+    .window-mullion-x {
+      top: 50%;
+      right: 0;
+      left: 0;
+      height: 4px;
+      margin-top: -2px;
+    }
+
+    .window-mullion-y {
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 4px;
+      margin-left: -2px;
+    }
+
+    .window-icon {
+      position: absolute;
+      z-index: 2;
+      top: 50%;
+      left: 50%;
+      width: 40px;
+      height: 40px;
+      color: var(--terra-dark);
+      opacity: .45;
+      transform: translate(-50%, -50%);
+    }
+
+    .window-number {
+      position: absolute;
+      z-index: 6;
+      top: 8px;
+      left: 9px;
+      color: var(--cream);
+      font-family: var(--pixel-font);
+      font-size: 8px;
+      text-shadow: 2px 2px 0 var(--black);
+    }
+
+    .window-check {
+      position: absolute;
+      z-index: 6;
+      right: 8px;
+      bottom: 7px;
+      color: var(--night);
+      font-family: var(--pixel-font);
+      font-size: 9px;
+      opacity: 0;
+    }
+
+    .memory-window.is-open .window-light {
+      background: var(--amber);
+      box-shadow: inset 0 -16px 0 var(--goat), inset 0 0 0 4px var(--gold);
+      opacity: 1;
+    }
+
+    .memory-window.is-open .window-icon {
+      color: var(--night);
+      opacity: .85;
+    }
+
+    .memory-window.is-open .window-check {
+      opacity: 1;
+    }
+
+    .memory-window.is-next::after {
+      content: "";
+      position: absolute;
+      inset: -9px;
+      border: 3px solid var(--amber);
+      pointer-events: none;
+      animation: nextWindow 1.2s steps(2, end) infinite;
+    }
+
+    .window-flash {
+      position: absolute;
+      z-index: 10;
+      inset: 0;
+      background: var(--cream);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .memory-window.is-flashing .window-flash {
+      animation: windowFlash 100ms steps(2, end);
+    }
+
+    .entrance {
+      position: relative;
+      z-index: 3;
+      display: block;
+      width: min(360px, 80%);
+      min-height: 94px;
+      margin: 34px auto 0;
+      padding: 17px 22px;
+      overflow: hidden;
+      border: 4px solid var(--black);
+      border-radius: 0;
+      color: var(--rust);
+      background: var(--night);
+      box-shadow: 6px 6px 0 var(--black), inset 0 0 0 4px var(--wall);
+      font-family: var(--pixel-font);
+      transition: transform 140ms steps(2, end);
+    }
+
+    .entrance:hover {
+      transform: translateY(-3px);
+    }
+
+    .entrance:active {
+      transform: translate(2px, 2px);
+    }
+
+    .entrance-title {
+      position: relative;
+      z-index: 2;
+      display: block;
+      font-size: 12px;
+      line-height: 1.6;
+      letter-spacing: -.04em;
+    }
+
+    .entrance-subtitle {
+      position: relative;
+      z-index: 2;
+      display: block;
+      margin-top: 7px;
+      font-size: 7px;
+      line-height: 1.6;
+    }
+
+    .entrance.is-unlocked {
+      color: var(--night);
+      border-color: var(--gold);
+      background: var(--amber);
+      box-shadow: 6px 6px 0 var(--black), inset 0 0 0 5px var(--goat);
+      animation: doorReady 1.8s steps(2, end) infinite;
+    }
+
+    .goat-button {
+      border: 0;
+      border-radius: 0;
+      color: var(--cream);
+      background: transparent;
+    }
+
+    .goat-guide {
+      position: absolute;
+      z-index: 8;
+      top: 0;
+      left: 0;
+      width: 104px;
+      height: 116px;
+      padding: 0;
+      transition: transform 620ms steps(10, end);
+      will-change: transform;
+    }
+
+    .goat-bob {
+      position: relative;
+      width: 104px;
+      animation: goatBreathe 2.8s steps(4, end) infinite;
+      transform-origin: center bottom;
+    }
+
+    .goat-svg {
+      width: 100%;
+      height: auto;
+      overflow: visible;
+      transform: scaleX(var(--facing, 1));
+      transition: transform 160ms steps(2, end);
+    }
+
+    .goat-head {
+      transform-box: fill-box;
+      transform-origin: 20% 85%;
+    }
+
+    .goat-button:hover .goat-head {
+      animation: headShake 600ms steps(3, end) infinite;
+    }
+
+    .goat-horn {
+      animation: hornGlow 1.6s steps(2, end) infinite;
+    }
+
+    .goat-horn:nth-of-type(2) {
+      animation-delay: -.8s;
+    }
+
+    .goat-eye-open {
+      animation: eyeOpen 4.4s steps(1, end) infinite;
+    }
+
+    .goat-eye-closed {
+      opacity: 0;
+      animation: eyeClosed 4.4s steps(1, end) infinite;
+    }
+
+    .goat-button.is-jumping .goat-bob {
+      animation: goatJump 420ms steps(4, end);
+    }
+
+    .guide-label {
+      position: absolute;
+      top: 88px;
+      left: 50%;
+      min-width: 104px;
+      padding: 5px 7px;
+      transform: translateX(-50%);
+      border: 2px solid var(--rust);
+      background: var(--night);
+      font-family: var(--pixel-font);
+      font-size: 6px;
+      line-height: 1.5;
+      white-space: nowrap;
+    }
+
+    .guide-arrow {
+      position: absolute;
+      top: -26px;
+      right: 2px;
+      color: var(--amber);
+      font-family: var(--pixel-font);
+      font-size: 22px;
+      opacity: 0;
+    }
+
+    .goat-guide.has-jumped .guide-arrow {
+      opacity: 1;
+      animation: arrowHop 1s steps(2, end) infinite;
+    }
+
+    .goat-sparks {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .goat-sparks i {
+      position: absolute;
+      width: 5px;
+      height: 5px;
+      background: var(--gold);
+      opacity: 0;
+    }
+
+    .goat-sparks i:nth-child(1) { top: 12px; left: 0; }
+    .goat-sparks i:nth-child(2) { top: 0; right: 10px; background: var(--coral); }
+    .goat-sparks i:nth-child(3) { top: 44px; right: -8px; }
+    .goat-sparks i:nth-child(4) { top: 50px; left: -5px; background: var(--coral); }
+
+    .goat-button:hover .goat-sparks i,
+    .goat-button.is-jumping .goat-sparks i {
+      animation: sparkPop 650ms steps(4, end) infinite;
+    }
+
+    .goat-button:hover .goat-sparks i:nth-child(2),
+    .goat-button.is-jumping .goat-sparks i:nth-child(2) { animation-delay: -160ms; }
+    .goat-button:hover .goat-sparks i:nth-child(3),
+    .goat-button.is-jumping .goat-sparks i:nth-child(3) { animation-delay: -320ms; }
+    .goat-button:hover .goat-sparks i:nth-child(4),
+    .goat-button.is-jumping .goat-sparks i:nth-child(4) { animation-delay: -480ms; }
+
+    .scene-toast {
+      position: fixed;
+      z-index: 40;
+      bottom: 22px;
+      left: 50%;
+      width: max-content;
+      max-width: calc(100% - 32px);
+      margin: 0;
+      padding: 12px 16px;
+      transform: translate(-50%, 12px);
+      border: 2px solid var(--amber);
+      color: var(--cream);
+      background: var(--wall);
+      box-shadow: 5px 5px 0 var(--black);
+      font-family: var(--pixel-font);
+      font-size: 8px;
+      line-height: 1.7;
+      text-align: center;
+      letter-spacing: -.035em;
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 160ms steps(2, end), opacity 160ms steps(2, end);
+    }
+
+    .scene-toast.is-visible {
+      transform: translate(-50%, 0);
+      opacity: 1;
+    }
+
+    dialog {
+      width: min(620px, calc(100% - 28px));
+      max-height: 90svh;
+      margin: auto;
+      padding: 0;
+      overflow: auto;
+      border: 4px solid var(--amber);
+      border-radius: 0;
+      color: var(--cream);
+      background: var(--wall);
+      box-shadow: 12px 12px 0 var(--black);
+    }
+
+    dialog::backdrop {
+      background: rgba(8, 6, 10, .9);
+    }
+
+    dialog[open] {
+      animation: dialogIn 180ms steps(3, end);
+    }
+
+    .dialog-close {
+      display: grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      padding: 0 0 3px;
+      border: 3px solid var(--night);
+      border-radius: 0;
+      color: var(--night);
+      background: var(--amber);
+      font-family: var(--pixel-font);
+      font-size: 17px;
+      line-height: 1;
+    }
+
+    .dialog-close:hover {
+      color: var(--cream);
+      background: var(--coral);
+    }
+
+    .memory-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 15px 16px 15px 22px;
+      color: var(--night);
+      background: var(--amber);
+      box-shadow: inset 0 -5px 0 var(--goat);
+    }
+
+    .memory-top p {
+      margin: 0;
+      font-family: var(--pixel-font);
+      font-size: 9px;
+      line-height: 1.6;
+      letter-spacing: -.04em;
+    }
+
+    .memory-body {
+      padding: 26px;
+    }
+
+    .mini-scene {
+      position: relative;
+      display: grid;
+      place-items: center;
+      height: 126px;
+      overflow: hidden;
+      border: 4px solid var(--black);
+      background: var(--night);
+      box-shadow: inset 0 0 0 3px var(--wine);
+    }
+
+    .mini-scene::before,
+    .mini-scene::after {
+      content: "";
+      position: absolute;
+      width: 7px;
+      height: 7px;
+      background: var(--coral);
+      animation: scenePixel 2.4s steps(6, end) infinite;
+    }
+
+    .mini-scene::before {
+      top: 22px;
+      left: 22%;
+    }
+
+    .mini-scene::after {
+      right: 20%;
+      bottom: 22px;
+      background: var(--gold);
+      animation-delay: -1.2s;
+    }
+
+    .mini-scene svg {
+      width: 94px;
+      height: 94px;
+      color: var(--amber);
+      animation: sceneFloat 2.4s steps(6, end) infinite;
+    }
+
+    .mini-scene .scene-shadow {
+      position: absolute;
+      bottom: 12px;
+      left: 50%;
+      width: 74px;
+      height: 6px;
+      transform: translateX(-50%);
+      background: var(--black);
+      animation: shadowBreathe 2.4s steps(6, end) infinite;
+    }
+
+    .memory-title {
+      margin: 25px 0 10px;
+      color: var(--gold);
+      font-family: var(--pixel-font);
+      font-size: 10px;
+      line-height: 1.6;
+      letter-spacing: -.04em;
+    }
+
+    .memory-text {
+      margin: 0;
+      color: var(--cream);
+      font-size: clamp(22px, 4vw, 29px);
+      line-height: 1.32;
+    }
+
+    .memory-foot {
+      margin: 22px 0 0;
+      padding-top: 14px;
+      border-top: 2px solid var(--rust);
+      color: var(--coral);
+      font-family: var(--pixel-font);
+      font-size: 7px;
+      line-height: 1.8;
+      letter-spacing: -.03em;
+    }
+
+    .final-dialog {
+      width: min(920px, calc(100% - 28px));
+      border-color: var(--gold);
+      background: var(--night);
+    }
+
+    .final-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 14px 16px 14px 22px;
+      border-bottom: 4px solid var(--black);
+      background: var(--wall);
+    }
+
+    .final-top p {
+      margin: 0;
+      color: var(--gold);
+      font-family: var(--pixel-font);
+      font-size: 9px;
+      line-height: 1.7;
+      letter-spacing: -.04em;
+    }
+
+    .final-layout {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+    }
+
+    .final-info {
+      position: relative;
+      z-index: 2;
+      padding: 30px;
+    }
+
+    .final-title {
+      margin: 0 0 15px;
+      color: var(--amber);
+      font-family: var(--pixel-font);
+      font-size: clamp(18px, 3vw, 28px);
+      line-height: 1.5;
+      letter-spacing: -.055em;
+    }
+
+    .final-copy {
+      margin: 0 0 23px;
+      font-size: 21px;
+      line-height: 1.35;
+    }
+
+    .event-details {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 0 0 24px;
+    }
+
+    .event-details div {
+      min-width: 0;
+      padding: 11px;
+      border: 2px solid var(--rust);
+      background: var(--wall);
+    }
+
+    .event-details dt {
+      margin-bottom: 7px;
+      color: var(--coral);
+      font-family: var(--pixel-font);
+      font-size: 7px;
+      line-height: 1.5;
+    }
+
+    .event-details dd {
+      margin: 0;
+      overflow-wrap: anywhere;
+      font-size: 18px;
+      line-height: 1.25;
+    }
+
+    .booking-button {
+      position: relative;
+      width: 100%;
+      padding: 18px 16px;
+      border: 4px solid var(--gold);
+      border-radius: 0;
+      color: var(--night);
+      background: var(--amber);
+      box-shadow: 7px 7px 0 var(--black), inset 0 -6px 0 var(--goat);
+      font-family: var(--pixel-font);
+      font-size: 12px;
+      line-height: 1.5;
+      letter-spacing: -.04em;
+    }
+
+    .booking-button:hover {
+      color: var(--cream);
+      background: var(--coral);
+      transform: translateY(-2px);
+    }
+
+    .booking-button:active {
+      transform: translate(5px, 5px);
+      box-shadow: 2px 2px 0 var(--black), inset 0 -3px 0 var(--goat);
+    }
+
+    .booking-note {
+      margin: 13px 0 0;
+      color: var(--cream);
+      font-size: 16px;
+      line-height: 1.35;
+      text-align: center;
+    }
+
+    .booking-status {
+      min-height: 22px;
+      margin: 10px 0 0;
+      color: var(--gold);
+      font-size: 17px;
+      line-height: 1.35;
+      text-align: center;
+    }
+
+    .final-art {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      min-height: 480px;
+      padding: 28px 18px 32px;
+      overflow: hidden;
+      border-left: 4px solid var(--black);
+      background: var(--wall);
+    }
+
+    .horse-wrap {
+      position: absolute;
+      z-index: 1;
+      top: 58px;
+      right: -4px;
+      width: 230px;
+      color: var(--terra-dark);
+      opacity: .75;
+      animation: horseLeave 5s steps(8, end) infinite;
+    }
+
+    .hoof-trail {
+      position: absolute;
+      z-index: 2;
+      top: 220px;
+      left: 50%;
+      width: 150px;
+      height: 420px;
+      color: var(--cream);
+      opacity: .72;
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+
+    .horse-caption {
+      position: absolute;
+      z-index: 2;
+      top: 26px;
+      right: 18px;
+      left: 18px;
+      margin: 0;
+      color: var(--coral);
+      font-family: var(--pixel-font);
+      font-size: 7px;
+      line-height: 1.8;
+      text-align: center;
+      letter-spacing: -.035em;
+    }
+
+    .final-goat {
+      position: relative;
+      z-index: 3;
+      width: 168px;
+      margin-top: auto;
+    }
+
+    .final-goat .goat-head {
+      animation: goatNod 2.8s steps(3, end) infinite;
+    }
+
+    .goat-glass {
+      transform-box: fill-box;
+      transform-origin: left bottom;
+      animation: raiseGlass 2.8s steps(3, end) infinite;
+    }
+
+    .pixel-toast {
+      position: relative;
+      z-index: 4;
+      margin: 18px 0 0;
+      color: var(--amber);
+      font-family: var(--pixel-font);
+      font-size: 10px;
+      line-height: 2;
+      text-align: center;
+      letter-spacing: -.04em;
+      text-shadow: 3px 3px 0 var(--black);
+      animation: toastGlow 1.8s steps(2, end) infinite;
+    }
+
+    .fireworks {
+      z-index: 1;
+    }
+
+    .firework-pixel {
+      position: absolute;
+      top: var(--y);
+      left: var(--x);
+      width: 5px;
+      height: 5px;
+      background: var(--color);
+      opacity: 0;
+      animation: fireworkDrift var(--speed) steps(8, end) infinite;
+      animation-delay: var(--delay);
+      will-change: transform, opacity;
+    }
+
+    .noscript {
+      position: fixed;
+      z-index: 200;
+      right: 16px;
+      bottom: 16px;
+      left: 16px;
+      padding: 16px;
+      border: 3px solid var(--amber);
+      background: var(--wall);
+      font-size: 20px;
+      text-align: center;
+    }
+
+    @media (pointer: fine) {
+      body,
+      button,
+      a {
+        cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20'%3E%3Cpath d='M8 0h4v6h6v4h-6v2h4v4h-4v4H8v-4H4v-4h4v-2H2V6h6z' fill='%23FFB347'/%3E%3Cpath d='M9 7h2v6H9z' fill='%23FFF2E0'/%3E%3C/svg%3E") 10 10, crosshair;
+      }
+    }
+
+    @media (min-width: 641px) {
+      .street-scene {
+        padding-left: 150px;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .windows-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .bar-facade {
+        padding-right: 30px;
+        padding-left: 30px;
+      }
+
+      .start-guide {
+        left: 28px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .sound-toggle {
+        top: 12px;
+        right: 12px;
+        min-height: 38px;
+        padding: 8px 10px;
+      }
+
+      .sound-label {
+        display: none;
+      }
+
+      .start-inner {
+        justify-content: flex-start;
+        padding: 66px 18px 250px;
+      }
+
+      .start-kicker {
+        max-width: 270px;
+        font-size: 7px;
+      }
+
+      .zest-sign {
+        padding: 18px 24px 15px;
+      }
+
+      .zest-date {
+        font-size: 10px;
+      }
+
+      .start-title {
+        margin-top: 34px;
+        font-size: clamp(20px, 7vw, 28px);
+      }
+
+      .start-copy {
+        max-width: 360px;
+        font-size: 19px;
+      }
+
+      .start-symbol {
+        max-width: 330px;
+        font-size: 7px;
+      }
+
+      .start-guide {
+        right: 16px;
+        bottom: 18px;
+        left: 16px;
+        justify-content: center;
+        gap: 4px;
+      }
+
+      .start-guide .goat-bob {
+        width: 108px;
+      }
+
+      .start-hint {
+        max-width: 150px;
+        margin-bottom: 15px;
+        font-size: 7px;
+      }
+
+      .start-hint::before {
+        display: none;
+      }
+
+      .skyline {
+        height: 22vh;
+      }
+
+      .street-scene {
+        padding: 70px 12px 178px;
+      }
+
+      .scene-header {
+        display: block;
+        padding: 0 5px;
+        margin-bottom: 18px;
+      }
+
+      .scene-heading {
+        max-width: 260px;
+        font-size: 12px;
+      }
+
+      .scene-heading span {
+        font-size: 16px;
+      }
+
+      .progress-wrap {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-top: 14px;
+        text-align: left;
+      }
+
+      .progress {
+        font-size: 10px;
+      }
+
+      .progress-hint {
+        margin: 0;
+        text-align: right;
+      }
+
+      .bar-facade {
+        padding: 94px 14px 24px;
+        box-shadow: 7px 7px 0 var(--black), inset 0 0 0 3px var(--wine);
+      }
+
+      .bar-facade .garland {
+        top: 8px;
+      }
+
+      .bar-sign {
+        top: 38px;
+        gap: 12px;
+        padding: 8px 13px;
+      }
+
+      .bar-sign strong {
+        font-size: 16px;
+      }
+
+      .bar-sign span {
+        font-size: 8px;
+      }
+
+      .windows-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 13px;
+      }
+
+      .memory-window {
+        aspect-ratio: 1.12;
+        border-width: 3px;
+        box-shadow: 4px 4px 0 var(--black);
+      }
+
+      .window-frame {
+        inset: 3px;
+        border-width: 2px;
+      }
+
+      .window-icon {
+        width: 34px;
+        height: 34px;
+      }
+
+      .window-number {
+        top: 6px;
+        left: 7px;
+        font-size: 7px;
+      }
+
+      .entrance {
+        width: 88%;
+        min-height: 86px;
+        margin-top: 24px;
+        padding: 14px 12px;
+      }
+
+      .entrance-title {
+        font-size: 10px;
+      }
+
+      .goat-guide {
+        position: fixed;
+        z-index: 30;
+        width: 82px;
+        height: 100px;
+      }
+
+      .goat-guide .goat-bob {
+        width: 82px;
+      }
+
+      .guide-label {
+        top: 72px;
+        min-width: 94px;
+        font-size: 5px;
+      }
+
+      .guide-arrow {
+        top: -24px;
+        font-size: 18px;
+      }
+
+      .scene-toast {
+        bottom: 116px;
+        font-size: 7px;
+      }
+
+      dialog {
+        box-shadow: 7px 7px 0 var(--black);
+      }
+
+      .memory-body {
+        padding: 18px;
+      }
+
+      .mini-scene {
+        height: 108px;
+      }
+
+      .mini-scene svg {
+        width: 78px;
+        height: 78px;
+      }
+
+      .memory-title {
+        margin-top: 20px;
+        font-size: 8px;
+      }
+
+      .memory-text {
+        font-size: 22px;
+      }
+
+      .final-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .final-info {
+        padding: 22px 18px;
+      }
+
+      .final-copy {
+        font-size: 19px;
+      }
+
+      .event-details {
+        gap: 8px;
+      }
+
+      .event-details div {
+        padding: 9px;
+      }
+
+      .event-details dd {
+        font-size: 16px;
+      }
+
+      .booking-button {
+        font-size: 10px;
+      }
+
+      .final-art {
+        min-height: 330px;
+        padding-top: 58px;
+        border-top: 4px solid var(--black);
+        border-left: 0;
+      }
+
+      .horse-wrap {
+        top: 48px;
+        right: 0;
+        width: 180px;
+      }
+
+      .hoof-trail {
+        top: 140px;
+        width: 75px;
+        height: 210px;
+      }
+
+      .final-goat {
+        width: 138px;
+      }
+
+      .pixel-toast {
+        font-size: 8px;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .start-copy {
+        font-size: 17px;
+      }
+
+      .start-symbol {
+        margin-top: 16px;
+      }
+
+      .event-details {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @keyframes starBlink {
+      0%, 70% { opacity: .2; }
+      71%, 100% { opacity: .75; }
+    }
+
+    @keyframes snowfall {
+      0% { transform: translate3d(0, -12px, 0); }
+      100% { transform: translate3d(32px, 110vh, 0); }
+    }
+
+    @keyframes bulbFlicker {
+      0%, 38%, 44%, 100% { opacity: 1; }
+      39%, 43% { opacity: .25; }
+      70% { opacity: .65; }
+    }
+
+    @keyframes hintBlink {
+      0%, 65% { opacity: 1; }
+      66%, 100% { opacity: .55; }
+    }
+
+    @keyframes nextWindow {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: .25; }
+    }
+
+    @keyframes windowFlash {
+      0% { opacity: .95; }
+      100% { opacity: 0; }
+    }
+
+    @keyframes counterPulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.15); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes doorReady {
+      0%, 70% { opacity: 1; }
+      71%, 100% { opacity: .78; }
+    }
+
+    @keyframes goatBreathe {
+      0%, 100% { transform: translateY(0) scaleY(1); }
+      50% { transform: translateY(-2px) scaleY(1.025); }
+    }
+
+    @keyframes headShake {
+      0%, 100% { transform: rotate(0); }
+      33% { transform: rotate(-5deg); }
+      66% { transform: rotate(5deg); }
+    }
+
+    @keyframes hornGlow {
+      0%, 45% { opacity: 1; }
+      46%, 100% { opacity: .55; }
+    }
+
+    @keyframes eyeOpen {
+      0%, 89%, 94%, 100% { opacity: 1; }
+      90%, 93% { opacity: 0; }
+    }
+
+    @keyframes eyeClosed {
+      0%, 89%, 94%, 100% { opacity: 0; }
+      90%, 93% { opacity: 1; }
+    }
+
+    @keyframes goatJump {
+      0%, 100% { transform: translateY(0); }
+      45% { transform: translateY(-18px); }
+      70% { transform: translateY(-8px); }
+    }
+
+    @keyframes arrowHop {
+      0%, 100% { transform: translateX(0); }
+      50% { transform: translateX(6px); }
+    }
+
+    @keyframes sparkPop {
+      0% { transform: translate(0, 6px); opacity: 0; }
+      35% { opacity: 1; }
+      100% { transform: translate(5px, -10px); opacity: 0; }
+    }
+
+    @keyframes dialogIn {
+      0% { transform: translateY(12px); opacity: 0; }
+      100% { transform: translateY(0); opacity: 1; }
+    }
+
+    @keyframes sceneFloat {
+      0%, 100% { transform: translateY(5px); }
+      50% { transform: translateY(-5px); }
+    }
+
+    @keyframes scenePixel {
+      0%, 100% { transform: translate(0, 0); opacity: .3; }
+      50% { transform: translate(12px, -8px); opacity: 1; }
+    }
+
+    @keyframes shadowBreathe {
+      0%, 100% { transform: translateX(-50%) scaleX(1); opacity: .8; }
+      50% { transform: translateX(-50%) scaleX(.72); opacity: .5; }
+    }
+
+    @keyframes horseLeave {
+      0%, 100% { transform: translateX(0); opacity: .75; }
+      50% { transform: translateX(12px); opacity: .48; }
+    }
+
+    @keyframes goatNod {
+      0%, 55%, 100% { transform: rotate(0); }
+      65%, 80% { transform: rotate(7deg); }
+    }
+
+    @keyframes raiseGlass {
+      0%, 35%, 100% { transform: rotate(0); }
+      50%, 85% { transform: rotate(-24deg) translateY(-2px); }
+    }
+
+    @keyframes toastGlow {
+      0%, 60% { opacity: 1; }
+      61%, 100% { opacity: .6; }
+    }
+
+    @keyframes fireworkDrift {
+      0% { transform: translate(0, 0); opacity: 0; }
+      15% { opacity: 1; }
+      75% { opacity: .7; }
+      100% { transform: translate(var(--dx), var(--dy)); opacity: 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+
+      .snow,
+      .fireworks {
+        display: none;
+      }
+
+      .goat-eye-closed {
+        display: none;
+      }
+
+      .goat-eye-open {
+        opacity: 1;
+      }
+    }
+  </style>
+</head>
+<body class="at-start">
+  <button class="sound-toggle" id="soundToggle" type="button" aria-pressed="false" aria-label="Включить звук">
+    <svg class="sound-icon pixel-art" viewBox="0 0 20 20" shape-rendering="crispEdges" aria-hidden="true">
+      <path d="M2 7h4l5-4h2v14h-2l-5-4H2z" fill="currentColor"/>
+      <g class="sound-waves" fill="currentColor"><path d="M15 6h2v8h-2zM18 3h2v14h-2z"/></g>
+      <g class="sound-cross" fill="currentColor"><path d="M15 6h2v2h2v2h-2v2h2v2h-2v2h-2v-2h-2v-2h2v-2h-2V8h2z"/></g>
+    </svg>
+    <span class="sound-label" id="soundLabel">ЗВУК: ВЫКЛ</span>
+  </button>
+
+  <section class="start-screen" id="startScreen" aria-labelledby="startTitle">
+    <div class="start-stars" id="startStars" aria-hidden="true"></div>
+    <div class="snow" data-snow aria-hidden="true"></div>
+    <div class="garland" data-garland aria-hidden="true"></div>
+    <div class="skyline" id="skyline" aria-hidden="true"></div>
+    <div class="start-inner">
+      <p class="start-kicker">Барный мастер-класс · ночь воспоминаний</p>
+      <div class="zest-sign" aria-label="Zest, 29 декабря">
+        <p class="zest-logo" aria-hidden="true"><span>Z</span><span>E</span><span>S</span><span>T</span></p>
+        <p class="zest-date">29.12</p>
+      </div>
+      <h1 class="start-title" id="startTitle">ОТКРОЙ СВОЙ ГОД</h1>
+      <p class="start-copy">Двенадцать окон. Двенадцать огоньков. За каждым — чувство, которое стоит забрать с собой.</p>
+      <p class="start-symbol">Пока Лошадь уходит — Коза уже у двери.<br>2027 · Красная Огненная Коза</p>
+    </div>
+    <button class="start-guide goat-button" id="startGoat" type="button" aria-label="Начать: кликнуть по пиксельной Козе">
+      <span class="goat-bob" data-goat></span>
+      <span class="goat-sparks" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span class="start-hint">Кликни по козе, чтобы начать →</span>
+    </button>
+  </section>
+
+  <main class="street-scene" id="streetScene" aria-labelledby="sceneTitle">
+    <div class="snow" data-snow aria-hidden="true"></div>
+    <header class="scene-header">
+      <h2 class="scene-heading" id="sceneTitle">ПИКСЕЛЬНАЯ НОЧЬ ZEST<span>Выбирай любое окно. Порядок не важен.</span></h2>
+      <div class="progress-wrap">
+        <p class="progress" id="progress" aria-live="polite">ОТКРЫТО 00/12</p>
+        <p class="progress-hint" id="progressHint">ЕЩЁ <span class="digit-five">5</span> ДО ДВЕРИ</p>
+      </div>
+    </header>
+    <section class="bar-facade" aria-label="Двенадцать окон воспоминаний">
+      <div class="garland" data-garland aria-hidden="true"></div>
+      <div class="bar-sign" aria-hidden="true"><strong>ZEST</strong><span>29.12</span></div>
+      <div class="windows-grid" id="windowsGrid"></div>
+      <button class="entrance" id="entrance" type="button" aria-disabled="true">
+        <span class="entrance-title" id="entranceTitle">ДВЕРЬ ZEST</span>
+        <span class="entrance-subtitle" id="entranceSubtitle">ОТКРОЕТСЯ ПОСЛЕ <span class="digit-five">5</span> ОКОН</span>
+      </button>
+    </section>
+    <button class="goat-guide goat-button has-jumped" id="goatGuide" type="button" aria-label="Коза Zest: показать следующее окно">
+      <span class="guide-arrow" aria-hidden="true">→</span>
+      <span class="goat-bob" data-goat></span>
+      <span class="goat-sparks" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span class="guide-label" id="guideLabel">СЮДА →</span>
+    </button>
+  </main>
+
+  <p class="scene-toast" id="sceneToast" role="status" aria-live="polite"></p>
+
+  <dialog class="memory-dialog" id="memoryDialog" aria-labelledby="memoryTitle">
+    <div class="memory-top">
+      <p id="memoryNumber">ОГОНЁК 01/12</p>
+      <button class="dialog-close" id="memoryClose" type="button" aria-label="Закрыть окно">×</button>
+    </div>
+    <div class="memory-body">
+      <div class="mini-scene" id="miniScene" aria-hidden="true"></div>
+      <h3 class="memory-title" id="memoryTitle"></h3>
+      <p class="memory-text" id="memoryText"></p>
+      <p class="memory-foot" id="memoryFoot">29.12 · ZEST · ОГОНЁК ОСТАНЕТСЯ ГОРЕТЬ</p>
+    </div>
+  </dialog>
+
+  <dialog class="final-dialog" id="finalDialog" aria-labelledby="finalTitle">
+    <div class="fireworks" id="fireworks" aria-hidden="true"></div>
+    <div class="final-top">
+      <p>ФИНАЛЬНОЕ ОКНО · 2027 НА ПОРОГЕ</p>
+      <button class="dialog-close" id="finalClose" type="button" aria-label="Закрыть финальное окно">×</button>
+    </div>
+    <div class="final-layout">
+      <div class="final-info">
+        <p class="eyebrow">29 декабря · бар Zest</p>
+        <h2 class="final-title" id="finalTitle">ZEST<br>ЖИВЫЕ ЭМОЦИИ.</h2>
+        <p class="final-copy">Барный мастер-класс о том, что останется с нами после этого года. Пять новогодних коктейлей, один сюрприз, истории и тёплый барный свет.</p>
+        <dl class="event-details">
+          <div><dt>ДАТА</dt><dd>29 декабря</dd></div>
+          <div><dt>МЕСТО</dt><dd>Zest · <span data-detail="address"></span></dd></div>
+          <div><dt>ФОРМАТ</dt><dd><span class="digit-five">5</span> коктейлей · 1 сюрприз</dd></div>
+          <div><dt>СТОИМОСТЬ</dt><dd data-detail="price"></dd></div>
+          <div><dt>ЗАПИСЬ</dt><dd data-detail="contact"></dd></div>
+          <div><dt>НАСТРОЕНИЕ</dt><dd>Тепло · честно · по душе</dd></div>
+        </dl>
+        <button class="booking-button" id="bookingButton" type="button">ЗАПИСАТЬСЯ →</button>
+        <p class="booking-note">Запись в Telegram · @zhidkovamaria</p>
+        <p class="booking-status" id="bookingStatus" role="status" aria-live="polite"></p>
+      </div>
+      <div class="final-art">
+        <p class="horse-caption">ГОД УХОДИТ.<br>НОВЫЙ УЖЕ РЯДОМ.</p>
+        <svg class="horse-wrap pixel-art" viewBox="0 0 25 21" shape-rendering="crispEdges" aria-label="Силуэт уходящей Огненной Лошади" role="img">
+          <g fill="currentColor">
+            <path d="M6 8h9V6h2V3h2v2h2v2h3v2h-2v3h-4v3H8v-2H6z"/>
+            <path d="M16 0h2v4h-2zM19 1h2v4h-2zM14 3h2v3h-1v3h-2V6h1z"/>
+            <path d="M0 7h3v2h2v2h3v2h4v2H8v-2H5v-2H2v-2H0z"/>
+            <path d="M7 13h3v3H9v4H7zM11 13h2v4h-1v2h-2v-6zM17 13h2v7h-2zM20 11h2v6h-2z"/>
+          </g>
+          <path d="M20 5h1v1h-1z" fill="#0D0A12"/>
+          <path d="M7 18h2v2H7zM10 18h2v2h-2zM17 19h2v2h-2zM20 16h2v2h-2z" fill="#08060A"/>
+        </svg>
+        <svg class="hoof-trail pixel-art" viewBox="0 0 150 420" shape-rendering="crispEdges" aria-hidden="true">
+          <defs><path id="hoofprint" d="M0 0h3v7h4V0h3v11H0zM2 9h6v2H2z"/></defs>
+          <g fill="currentColor">
+            <use href="#hoofprint" x="96" y="0"/><use href="#hoofprint" x="111" y="12"/>
+            <use href="#hoofprint" x="86" y="35"/><use href="#hoofprint" x="101" y="47"/>
+            <use href="#hoofprint" x="76" y="70"/><use href="#hoofprint" x="91" y="82"/>
+            <use href="#hoofprint" x="64" y="105"/><use href="#hoofprint" x="79" y="117"/>
+            <use href="#hoofprint" x="53" y="140"/><use href="#hoofprint" x="68" y="152"/>
+            <use href="#hoofprint" x="43" y="175"/><use href="#hoofprint" x="58" y="187"/>
+            <use href="#hoofprint" x="38" y="210"/><use href="#hoofprint" x="53" y="222"/>
+            <use href="#hoofprint" x="48" y="245"/><use href="#hoofprint" x="63" y="257"/>
+            <use href="#hoofprint" x="38" y="280"/><use href="#hoofprint" x="53" y="292"/>
+            <use href="#hoofprint" x="48" y="315"/><use href="#hoofprint" x="63" y="327"/>
+            <use href="#hoofprint" x="58" y="350"/><use href="#hoofprint" x="73" y="362"/>
+            <use href="#hoofprint" x="68" y="385"/><use href="#hoofprint" x="83" y="397"/>
+          </g>
+        </svg>
+        <div class="final-goat" data-goat data-glass></div>
+        <p class="pixel-toast">ЗА ГОД. ЗА ТЕБЯ.<br>ЗА ZEST.</p>
+      </div>
+    </div>
+  </dialog>
+
+  <noscript><p class="noscript">Включите JavaScript, чтобы открыть окна пиксельной ночи Zest.</p></noscript>
+
+  <script>
+    const DETAILS = {
+      address: "ул. Мясницкая, д. 20",
+      price: "40 $",
+      contact: "@zhidkovamaria",
+      bookingUrl: "https://t.me/zhidkovamaria"
+    };
+
+    const memories = [
+      { title: "ТОЧКА ВСТРЕЧИ", text: "29.12 · Zest · Барный мастер-класс", icon: "calendar" },
+      { title: "СМЕХ", text: "Вспомни момент, когда ты смеялся в этом году.", icon: "smile" },
+      { title: "ЧУВСТВА", text: "Что ты чувствуешь, когда думаешь о годе уходящем?", icon: "thought" },
+      { title: "ВКУС ПРАЗДНИКА", text: "Мы приготовили 5 новогодних коктейлей. Один — сюрприз.", icon: "cocktail" },
+      { title: "ЧЕЛОВЕК ЗА СТОЙКОЙ", text: "Мастер-класс ведёт бармен, который верит: коктейль — это эмоция.", icon: "shaker" },
+      { title: "МЕСТО", text: `Место: Zest. Адрес: ${DETAILS.address}.`, icon: "pin" },
+      { title: "ВСТРЕЧА ВРЕМЁН", text: "Новогодняя ночь — время, когда прошлое и будущее встречаются в бокале.", icon: "hourglass" },
+      { title: "ОТПУСТИТЬ", text: "Что ты хочешь оставить в этом году?", icon: "leaf" },
+      { title: "УЧАСТИЕ", text: `Сколько стоит участие? ${DETAILS.price}.`, icon: "ticket" },
+      { title: "ЗАПИСЬ", text: `Запись: ${DETAILS.contact}.`, icon: "message" },
+      { title: "ТЕПЛО", text: "Приходи 29.12. Будет тепло.", icon: "heart" },
+      { title: "ФИНАЛЬНОЕ ОКНО", text: "Полная информация и кнопка «Записаться» ждут за дверью Zest.", icon: "door" }
+    ];
+
+    const iconPaths = {
+      calendar: '<path d="M5 2h3v3h8V2h3v3h3v17H2V5h3zm14 8H5v9h14zM6 12h3v3H6zm5 0h3v3h-3zm5 0h3v3h-3z"/>',
+      smile: '<path d="M6 2h12v2h3v3h2v10h-2v3h-3v2H6v-2H3v-3H1V7h2V4h3zm1 5v4h3V7zm7 0v4h3V7zM6 14v3h3v2h6v-2h3v-3h-3v2H9v-2z"/>',
+      thought: '<path d="M5 3h12v2h3v9h-3v3h-6v4H7v-4H5v-3H2V6h3zm2 4v3h3V7zm6 0v3h3V7zM3 19h3v3H3z"/>',
+      cocktail: '<path d="M3 3h18v3h-2v4h-2v3h-2v2h-2v5h4v2H7v-2h4v-5H9v-2H7v-3H5V6H3zm4 3v3h10V6zm3 5v2h4v-2zM17 0h2v2h-2z"/>',
+      shaker: '<path d="M8 2h8v3h2v4h-2v2h2v10H6V11h2V9H6V5h2zm0 12v4h8v-4zM3 3h2v2H3zm16 3h2v2h-2z"/>',
+      pin: '<path d="M7 2h10v2h3v3h2v7h-2v3h-3v2h-2v3h-2v2h-2v-2H9v-3H7v-2H4v-3H2V7h2V4h3zm1 5v6h8V7z"/>',
+      hourglass: '<path d="M4 2h16v3h-2v4h-2v3h-2 2v3h2v4h2v3H4v-3h2v-4h2v-3H6V9H4V5H2V2zm4 5v2h2v2h4V9h2V5H8zm4 8h-2v2H8v3h8v-3h-2v-2z"/>',
+      leaf: '<path d="M19 2h3v12h-2v3h-3v2h-3v2H8v-3H5v-3H3V8h2V5h3V3h5v2h3V3h3zM8 8v5h3v2h3v-2h3v-3h2V7h-2v3h-3v3h-3V8zM5 18h3v3H5z"/>',
+      ticket: '<path d="M2 5h20v5h-3v4h3v5H2v-5h3v-4H2zm4 3v8h12V8zm2 2h2v4H8zm5 0h2v2h-2z"/>',
+      message: '<path d="M2 3h20v15H10v3H6v-3H2zm4 4v3h12V7zm0 5v2h8v-2z"/>',
+      heart: '<path d="M3 4h6v2h6V4h6v3h2v8h-2v3h-3v2h-3v2H9v-2H6v-2H3v-3H1V7h2zm4 4v4h3v3h4v-3h3V8h-3v2h-4V8z"/>',
+      door: '<path d="M5 2h14v20h3v2H2v-2h3zm3 3v15h8V5zm5 7h2v3h-2z"/>'
+    };
+
+    function iconSVG(name, className = "window-icon") {
+      return `<svg class="${className} pixel-art" viewBox="0 0 24 24" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor" fill-rule="evenodd">${iconPaths[name]}</g></svg>`;
+    }
+
+    function goatSVG(withGlass = false) {
+      return `
+        <svg class="goat-svg pixel-art" viewBox="0 0 36 29" shape-rendering="crispEdges" aria-hidden="true">
+          <g fill="#08060A"><path d="M2 11h4v-3h3v4h12V8h5V4h4V0h3v5h3v10h-2v4h-5v3h-3v5h-4v-5H11v5H7v-5H4v-4H2z"/></g>
+          <path d="M3 12H1V9h3V6h3v5H5v3H3z" fill="#FF6B5A"/>
+          <path d="M6 12h16v9H4v-4h2z" fill="#D96B3B"/>
+          <path d="M8 13h8v3H8zM5 17h4v3H5z" fill="#F5C451" opacity=".42"/>
+          <path d="M7 21h4v5H7zM17 21h4v5h-4zM24 18h3v7h-3z" fill="#D96B3B"/>
+          <path d="M7 25h4v2H7zM17 25h4v2h-4zM24 24h4v2h-4z" fill="#08060A"/>
+          <g class="goat-head">
+            <path d="M19 5h3V2h3v5h-3v3h-3z" fill="#08060A"/>
+            <path class="goat-horn" d="M21 5h2V2h1v5h-2v2h-1z" fill="#F5C451"/>
+            <path d="M27 4h3V0h3v7h-3v3h-3z" fill="#08060A"/>
+            <path class="goat-horn" d="M29 4h2V1h1v6h-2v2h-1z" fill="#F5C451"/>
+            <path d="M18 5h6v3h-5v3h-4V8h3z" fill="#D96B3B"/>
+            <path d="M16 7h5v2h-5z" fill="#F5C451"/>
+            <path d="M23 5h9v3h3v7h-4v4h-8V8h-2V6h2z" fill="#D96B3B"/>
+            <path d="M30 10h5v5h-5v2h-4v-3h4z" fill="#F5C451"/>
+            <path d="M33 12h2v2h-2z" fill="#08060A"/>
+            <g class="goat-eye-open"><path d="M27 7h4v4h-4z" fill="#FFF2E0"/><path d="M29 8h2v3h-2z" fill="#08060A"/><path d="M28 7h1v1h-1z" fill="#FFB347"/></g>
+            <path class="goat-eye-closed" d="M27 9h4v1h-4z" fill="#08060A"/>
+            <path d="M25 17h5v3h-2v4h-3v-5h-2v-2z" fill="#F5C451"/>
+            <path d="M25 22h3v2h-3z" fill="#D96B3B"/>
+          </g>
+          ${withGlass ? `
+            <g class="goat-glass">
+              <path d="M29 17h7v2h-1v4h-2v3h2v2h-6v-2h2v-3h-2z" fill="#08060A"/>
+              <path d="M30 18h5v1h-1v3h-3v-3h-1z" fill="#FFB347"/>
+              <path d="M31 23h2v3h-2zM29 26h6v1h-6z" fill="#FFF2E0"/>
+            </g>` : ""}
+        </svg>`;
+    }
+
+    function legibleFives(value) {
+      return String(value).replace(/5/g, '<span class="digit-five">5</span>');
+    }
+
+    function pixelRandom(min, max) {
+      return Math.random() * (max - min) + min;
+    }
+
+    document.querySelectorAll("[data-goat]").forEach((container) => {
+      container.innerHTML = goatSVG(container.hasAttribute("data-glass"));
+    });
+
+    document.querySelectorAll("[data-detail]").forEach((element) => {
+      element.textContent = DETAILS[element.dataset.detail];
+    });
+
+    const windowsGrid = document.getElementById("windowsGrid");
+    memories.forEach((memory, index) => {
+      const button = document.createElement("button");
+      button.className = "memory-window";
+      button.type = "button";
+      button.dataset.index = index;
+      button.setAttribute("aria-pressed", "false");
+      button.setAttribute("aria-label", `Окно ${index + 1}: ${memory.title.toLowerCase()}`);
+      button.innerHTML = `
+        <span class="window-frame">
+          <span class="window-light"></span>
+          ${iconSVG(memory.icon)}
+          <span class="window-mullion-x"></span>
+          <span class="window-mullion-y"></span>
+        </span>
+        <span class="window-number">${legibleFives(String(index + 1).padStart(2, "0"))}</span>
+        <span class="window-check" aria-hidden="true">■</span>
+        <span class="window-flash"></span>`;
+      windowsGrid.appendChild(button);
+    });
+
+    const windowButtons = [...document.querySelectorAll(".memory-window")];
+    const scene = document.getElementById("streetScene");
+    const goatGuide = document.getElementById("goatGuide");
+    const guideLabel = document.getElementById("guideLabel");
+    const startScreen = document.getElementById("startScreen");
+    const startGoat = document.getElementById("startGoat");
+    const entrance = document.getElementById("entrance");
+    const entranceTitle = document.getElementById("entranceTitle");
+    const entranceSubtitle = document.getElementById("entranceSubtitle");
+    const progress = document.getElementById("progress");
+    const progressHint = document.getElementById("progressHint");
+    const sceneToast = document.getElementById("sceneToast");
+    const memoryDialog = document.getElementById("memoryDialog");
+    const finalDialog = document.getElementById("finalDialog");
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const opened = new Set();
+    let currentTarget = windowButtons[0];
+    let finaleUnlocked = false;
+    let started = false;
+    let toastTimer;
+    let jumpTimer;
+
+    function buildDecorations() {
+      const starRoot = document.getElementById("startStars");
+      for (let i = 0; i < 34; i += 1) {
+        const star = document.createElement("i");
+        star.className = "star";
+        star.style.left = `${pixelRandom(2, 98).toFixed(1)}%`;
+        star.style.top = `${pixelRandom(2, 72).toFixed(1)}%`;
+        star.style.animationDelay = `${pixelRandom(-4, 0).toFixed(2)}s`;
+        if (i % 5 === 0) star.style.background = "#FFB347";
+        starRoot.appendChild(star);
+      }
+
+      document.querySelectorAll("[data-snow]").forEach((root) => {
+        for (let i = 0; i < 24; i += 1) {
+          const flake = document.createElement("i");
+          flake.className = "snowflake";
+          flake.style.setProperty("--left", `${pixelRandom(0, 100).toFixed(1)}%`);
+          flake.style.setProperty("--opacity", pixelRandom(.18, .65).toFixed(2));
+          flake.style.setProperty("--duration", `${pixelRandom(11, 23).toFixed(2)}s`);
+          flake.style.setProperty("--delay", `${pixelRandom(-22, 0).toFixed(2)}s`);
+          root.appendChild(flake);
+        }
+      });
+
+      document.querySelectorAll("[data-garland]").forEach((root) => {
+        const colors = ["#FFB347", "#FF6B5A", "#F5C451", "#D96B3B"];
+        for (let i = 0; i < 18; i += 1) {
+          const bulb = document.createElement("i");
+          bulb.className = "bulb";
+          bulb.style.setProperty("--bulb", colors[i % colors.length]);
+          bulb.style.setProperty("--drop", `${5 + (i % 4) * 3}px`);
+          bulb.style.setProperty("--speed", `${pixelRandom(1.8, 4.1).toFixed(2)}s`);
+          bulb.style.setProperty("--delay", `${pixelRandom(-4, 0).toFixed(2)}s`);
+          root.appendChild(bulb);
+        }
+      });
+
+      const skyline = document.getElementById("skyline");
+      for (let i = 0; i < 13; i += 1) {
+        const building = document.createElement("i");
+        building.className = "building";
+        building.style.setProperty("--height", `${pixelRandom(30, 97).toFixed(0)}%`);
+        skyline.appendChild(building);
+      }
+
+      const fireworks = document.getElementById("fireworks");
+      const colors = ["#FFB347", "#FF6B5A", "#F5C451", "#FFF2E0"];
+      for (let i = 0; i < 38; i += 1) {
+        const spark = document.createElement("i");
+        spark.className = "firework-pixel";
+        spark.style.setProperty("--x", `${pixelRandom(4, 94).toFixed(1)}%`);
+        spark.style.setProperty("--y", `${pixelRandom(8, 75).toFixed(1)}%`);
+        spark.style.setProperty("--dx", `${pixelRandom(-55, 55).toFixed(0)}px`);
+        spark.style.setProperty("--dy", `${pixelRandom(28, 100).toFixed(0)}px`);
+        spark.style.setProperty("--speed", `${pixelRandom(4, 8).toFixed(2)}s`);
+        spark.style.setProperty("--delay", `${pixelRandom(-8, 0).toFixed(2)}s`);
+        spark.style.setProperty("--color", colors[i % colors.length]);
+        fireworks.appendChild(spark);
+      }
+    }
+
+    buildDecorations();
+
+    let audioEnabled = false;
+    let audioContext = null;
+    const soundToggle = document.getElementById("soundToggle");
+    const soundLabel = document.getElementById("soundLabel");
+
+    function getAudioContext() {
+      if (!audioEnabled) return null;
+      if (!audioContext) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return null;
+        audioContext = new AudioContextClass();
+      }
+      if (audioContext.state === "suspended") audioContext.resume();
+      return audioContext;
+    }
+
+    function tone(frequency, offset, duration, volume = .035, type = "square", endFrequency = null, vibrato = false) {
+      const context = getAudioContext();
+      if (!context) return;
+      const start = context.currentTime + offset;
+      const oscillator = context.createOscillator();
+      const gain = context.createGain();
+      oscillator.type = type;
+      oscillator.frequency.setValueAtTime(frequency, start);
+      if (endFrequency) oscillator.frequency.exponentialRampToValueAtTime(endFrequency, start + duration);
+      gain.gain.setValueAtTime(.0001, start);
+      gain.gain.exponentialRampToValueAtTime(volume, start + .008);
+      gain.gain.exponentialRampToValueAtTime(.0001, start + duration);
+      oscillator.connect(gain);
+      gain.connect(context.destination);
+      if (vibrato) {
+        const lfo = context.createOscillator();
+        const lfoGain = context.createGain();
+        lfo.frequency.setValueAtTime(24, start);
+        lfoGain.gain.setValueAtTime(8, start);
+        lfo.connect(lfoGain);
+        lfoGain.connect(oscillator.frequency);
+        lfo.start(start);
+        lfo.stop(start + duration);
+      }
+      oscillator.start(start);
+      oscillator.stop(start + duration + .02);
+    }
+
+    function playBlip() { tone(540, 0, .08, .025); }
+    function playOpen() { tone(440, .06, .1, .03); tone(554, .16, .14, .035); }
+    function playGoat() { tone(185, 0, .23, .035, "square", 128, true); tone(155, .12, .2, .018, "triangle", 115, true); }
+    function playFinale() { [523, 659, 784, 1047, 784].forEach((note, index) => tone(note, index * .13, index === 4 ? .34 : .17, .032)); }
+
+    soundToggle.addEventListener("click", () => {
+      audioEnabled = !audioEnabled;
+      soundToggle.setAttribute("aria-pressed", String(audioEnabled));
+      soundToggle.setAttribute("aria-label", audioEnabled ? "Выключить звук" : "Включить звук");
+      soundLabel.textContent = audioEnabled ? "ЗВУК: ВКЛ" : "ЗВУК: ВЫКЛ";
+      if (audioEnabled) { getAudioContext(); playBlip(); }
+    });
+
+    function announce(message) {
+      clearTimeout(toastTimer);
+      sceneToast.innerHTML = legibleFives(message);
+      sceneToast.classList.add("is-visible");
+      toastTimer = setTimeout(() => sceneToast.classList.remove("is-visible"), 2600);
+    }
+
+    function jumpGoat(element) {
+      clearTimeout(jumpTimer);
+      document.querySelectorAll(".goat-button.is-jumping").forEach((goat) => goat.classList.remove("is-jumping"));
+      void element.offsetWidth;
+      element.classList.add("is-jumping");
+      jumpTimer = setTimeout(() => element.classList.remove("is-jumping"), 460);
+    }
+
+    function faceTarget(target) {
+      const targetRect = target.getBoundingClientRect();
+      const goatRect = goatGuide.getBoundingClientRect();
+      const facing = targetRect.left + targetRect.width / 2 < goatRect.left + goatRect.width / 2 ? -1 : 1;
+      goatGuide.querySelector(".goat-svg").style.setProperty("--facing", facing);
+    }
+
+    function positionGoat(target = currentTarget, immediate = false) {
+      if (!target) return;
+      currentTarget = target;
+      const sceneRect = scene.getBoundingClientRect();
+      const targetRect = target.getBoundingClientRect();
+      const width = goatGuide.offsetWidth;
+      const height = goatGuide.offsetHeight;
+      const mobile = window.innerWidth <= 640;
+      let x;
+      let y;
+
+      if (mobile) {
+        x = targetRect.left + targetRect.width / 2 - width / 2;
+        y = window.innerHeight - height - 14;
+      } else {
+        x = targetRect.left - sceneRect.left - width - 10;
+        if (x < 12) x = targetRect.right - sceneRect.left + 12;
+        y = targetRect.bottom - sceneRect.top - height + 15;
+      }
+
+      const availableWidth = mobile ? window.innerWidth : scene.clientWidth;
+      const availableHeight = mobile ? window.innerHeight : scene.clientHeight;
+      x = Math.max(10, Math.min(x, availableWidth - width - 10));
+      y = Math.max(10, Math.min(y, availableHeight - height - 10));
+      x = Math.round(x / 2) * 2;
+      y = Math.round(y / 2) * 2;
+
+      if (immediate) goatGuide.style.transition = "none";
+      goatGuide.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+      if (immediate) {
+        void goatGuide.offsetWidth;
+        goatGuide.style.removeProperty("transition");
+      }
+      faceTarget(target);
+    }
+
+    function nextUnopened() {
+      return windowButtons.find((button) => !opened.has(Number(button.dataset.index)));
+    }
+
+    function markNext(button) {
+      windowButtons.forEach((item) => item.classList.toggle("is-next", item === button));
+      if (button) guideLabel.innerHTML = legibleFives(`ОКНО ${String(Number(button.dataset.index) + 1).padStart(2, "0")} →`);
+    }
+
+    function updateProgress() {
+      progress.innerHTML = legibleFives(`ОТКРЫТО ${String(opened.size).padStart(2, "0")}/12`);
+      progress.classList.remove("is-pulsing");
+      void progress.offsetWidth;
+      progress.classList.add("is-pulsing");
+      const remaining = Math.max(0, 5 - opened.size);
+      progressHint.innerHTML = legibleFives(remaining ? `ЕЩЁ ${remaining} ДО ДВЕРИ` : "ДВЕРЬ ОТКРЫТА");
+    }
+
+    function unlockFinale() {
+      if (finaleUnlocked || opened.size < 5) return;
+      finaleUnlocked = true;
+      entrance.classList.add("is-unlocked");
+      entrance.setAttribute("aria-disabled", "false");
+      entranceTitle.textContent = "ВОЙТИ В ZEST →";
+      entranceSubtitle.textContent = "ФИНАЛЬНОЕ ОКНО ОТКРЫТО";
+      guideLabel.textContent = "ДВЕРЬ →";
+      markNext(null);
+      positionGoat(entrance);
+      announce("Пять огоньков горят. Коза открыла дверь Zest!");
+    }
+
+    function openMemory(button) {
+      const index = Number(button.dataset.index);
+      const memory = memories[index];
+      const isNew = !opened.has(index);
+      playBlip();
+      if (isNew) {
+        opened.add(index);
+        button.classList.add("is-open", "is-flashing");
+        button.setAttribute("aria-pressed", "true");
+        setTimeout(() => button.classList.remove("is-flashing"), 120);
+        playOpen();
+        updateProgress();
+      }
+
+      faceTarget(button);
+      document.getElementById("memoryNumber").innerHTML = legibleFives(`ОГОНЁК ${String(index + 1).padStart(2, "0")}/12`);
+      document.getElementById("memoryTitle").textContent = memory.title;
+      document.getElementById("memoryText").innerHTML = legibleFives(memory.text);
+      document.getElementById("miniScene").innerHTML = `<span class="scene-shadow"></span>${iconSVG(memory.icon, "")}`;
+      if (!memoryDialog.open) memoryDialog.showModal();
+
+      if (opened.size >= 5) {
+        unlockFinale();
+      } else if (opened.size >= 3 && isNew) {
+        const next = nextUnopened();
+        if (next) {
+          markNext(next);
+          positionGoat(next);
+          if (opened.size === 3) announce("Коза нашла следующий огонёк →");
+        }
+      }
+    }
+
+    function openFinale() {
+      if (!finaleUnlocked) {
+        const remaining = 5 - opened.size;
+        announce(`До двери: ещё ${remaining} ${remaining === 1 ? "огонёк" : "огонька"}.`);
+        jumpGoat(goatGuide);
+        return;
+      }
+      document.getElementById("bookingStatus").textContent = "";
+      if (!finalDialog.open) finalDialog.showModal();
+      playFinale();
+    }
+
+    startGoat.addEventListener("click", () => {
+      if (started) return;
+      started = true;
+      jumpGoat(startGoat);
+      playGoat();
+      setTimeout(() => {
+        startScreen.classList.add("is-leaving");
+        document.body.classList.remove("at-start");
+        positionGoat(windowButtons[0], true);
+        markNext(windowButtons[0]);
+        setTimeout(() => {
+          startScreen.hidden = true;
+          announce("Коза у первого окна. Выбирай любое.");
+        }, reducedMotion.matches ? 0 : 360);
+      }, reducedMotion.matches ? 0 : 240);
+    });
+
+    goatGuide.addEventListener("click", () => {
+      jumpGoat(goatGuide);
+      playGoat();
+      if (finaleUnlocked) {
+        positionGoat(entrance);
+        entrance.scrollIntoView({ behavior: reducedMotion.matches ? "auto" : "smooth", block: "center" });
+        announce("Дверь открыта. Заходи в Zest →");
+        return;
+      }
+      const next = nextUnopened();
+      if (!next) {
+        announce("Все огоньки горят. Ты открыл свой год.");
+        return;
+      }
+      markNext(next);
+      positionGoat(next);
+      next.scrollIntoView({ behavior: reducedMotion.matches ? "auto" : "smooth", block: "center" });
+      announce(`Коза ведёт к окну ${String(Number(next.dataset.index) + 1).padStart(2, "0")} →`);
+    });
+
+    windowButtons.forEach((button) => button.addEventListener("click", () => openMemory(button)));
+    entrance.addEventListener("click", openFinale);
+    document.getElementById("memoryClose").addEventListener("click", () => memoryDialog.close());
+    document.getElementById("finalClose").addEventListener("click", () => finalDialog.close());
+
+    [memoryDialog, finalDialog].forEach((dialog) => {
+      dialog.addEventListener("click", (event) => {
+        const rect = dialog.getBoundingClientRect();
+        const outside = event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom;
+        if (outside) dialog.close();
+      });
+    });
+
+    document.getElementById("bookingButton").addEventListener("click", () => {
+      playBlip();
+      window.open(DETAILS.bookingUrl, "_blank", "noopener,noreferrer");
+    });
+
+    let resizeFrame;
+    window.addEventListener("resize", () => {
+      cancelAnimationFrame(resizeFrame);
+      resizeFrame = requestAnimationFrame(() => positionGoat(currentTarget, true));
+    });
+
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => positionGoat(windowButtons[0], true));
+    } else {
+      positionGoat(windowButtons[0], true);
+    }
+  </script>
+</body>
+</html>

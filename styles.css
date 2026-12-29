@@ -14,7 +14,6 @@
       --pixel: "Press Start 2P", monospace;
       --body: "Pixelify Sans", monospace;
     }
-
     * { box-sizing: border-box; }
     html { background: var(--night); color-scheme: dark; scroll-behavior: smooth; }
     body {

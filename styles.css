@@ -432,9 +432,9 @@
       pointer-events: none;
     }
     .advent-window:nth-child(4n+1) { --decor: url("assets/decor-wreath.svg"); }
-    .advent-window:nth-child(4n+2) { --decor: url("assets/decor-candy.svg"); }
-    .advent-window:nth-child(4n+3) { --decor: url("assets/decor-stocking.svg"); }
-    .advent-window:nth-child(4n+4) { --decor: url("assets/decor-tree.svg"); }
+    .advent-window:nth-child(4n+2) { --decor: url("assets/decor-wreath.svg"); }
+    .advent-window:nth-child(4n+3) { --decor: url("assets/decor-wreath.svg"); }
+    .advent-window:nth-child(4n+4) { --decor: url("assets/decor-wreath.svg"); }
     .curtain {
       position: absolute;
       z-index: 3;
